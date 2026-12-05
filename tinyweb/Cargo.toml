@@ -1,0 +1,25 @@
+[package]
+name = "tinyweb"
+version = "0.1.0"
+edition = "2021"
+description = "A tiny HTML and CSS rendering engine: no_std, no unsafe code, software rasterised."
+license = "Apache-2.0"
+readme = "README.md"
+keywords = ["html", "css", "browser", "no-std", "renderer"]
+categories = ["no-std", "rendering", "web-programming"]
+
+# This crate has no dependency on TinyOS and is its own workspace, so the directory can be
+# split into a separate repository unchanged.
+[workspace]
+
+[dependencies]
+font8x8 = { version = "0.3.1", default-features = false }
+# zlib inflate for the PNG decoder (no_std with the alloc feature).
+miniz_oxide = { version = "0.9.1", default-features = false, features = ["with-alloc"] }
+# JPEG decoding. PNG and GIF are decoded by tinyweb itself.
+zune-jpeg = { version = "0.4.14", default-features = false }
+# TrueType parsing and glyph rasterization for proportional text.
+fontdue = { version = "0.9", default-features = false }
+
+[profile.release]
+opt-level = 3

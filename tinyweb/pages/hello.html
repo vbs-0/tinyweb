@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>tinyweb test page</title>
+<style>
+  body { font-family: sans-serif; background: #fdfdfd; color: #222; }
+  h1 { color: #1a5fb4; border-bottom: 2px solid #1a5fb4; padding-bottom: 4px; }
+  .note { background: #fff4c2; border: 1px solid #e0c36a; padding: 8px 12px; margin: 12px 0; }
+  .card { width: 60%; margin: 10px auto; padding: 10px; background: #eef3fb; border: 1px solid #b6c6e3; text-align: center; }
+  code { background: #ececec; padding: 0 3px; }
+  a { color: #0645ad; }
+  ul.tight li { margin: 0; }
+  table.data { border-collapse: collapse; }
+  table.data td, table.data th { border: 1px solid #999; padding: 4px 8px; }
+  th { background: #ddd; }
+  @media (max-width: 400px) { h1 { color: red; } }
+</style>
+</head>
+<body>
+<h1>Hello from tinyweb</h1>
+<p>This page is rendered by our own engine: <b>bold</b>, <i>italic</i>, <u>underline</u>, <s>strike</s>, <code>code</code>,
+and a <a href="https://example.com/">link to example.com</a> that wraps across lines when the text is long enough to need it.</p>
+<div class="note"><b>Note:</b> backgrounds, borders and padding work, and so do <span style="color: #c01c28">inline colours</span>.</div>
+<h2>Lists</h2>
+<ul>
+  <li>First item</li>
+  <li>Second item with a <a href="/second">link</a></li>
+  <li>Third item
+    <ul><li>Nested one</li><li>Nested two</li></ul>
+  </li>
+</ul>
+<ol>
+  <li>One</li><li>Two</li><li>Three</li>
+</ol>
+<div class="card">A centred card, 60% wide.</div>
+<h3>A table</h3>
+<table class="data">
+  <tr><th>Name</th><th>Kind</th><th>Size</th></tr>
+  <tr><td>kernel.efi</td><td>program</td><td>6 MB</td></tr>
+  <tr><td>disk.img</td><td>image</td><td>256 MB</td></tr>
+</table>
+<h3>Other things</h3>
+<pre>preformatted
+    text keeps    its spacing</pre>
+<blockquote>A quoted paragraph, indented on both sides.</blockquote>
+<p style="text-align:center">Centred text<br>after a line break.</p>
+<hr>
+<p><input type="text" value="a text box"> <button>A button</button> <input type="checkbox" checked> ticked</p>
+<p style="font-size: 12px">Small print, 12px. &copy; 2026 &mdash; entities &amp; symbols &lt;work&gt;.</p>
+</body>
+</html>

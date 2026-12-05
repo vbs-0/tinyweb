@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>tinyweb features</title>
+<style>
+:root { --accent: #0b57d0; --pad: 12px; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; background: #f4f6fb; color: #1b2230; }
+header { background: linear-gradient(90deg, #0b57d0, #6a3df0); color: #fff; padding: var(--pad) 20px; display: flex; align-items: center; justify-content: space-between; }
+header h1 { margin: 0; font-size: 22px; }
+nav a { color: #fff; margin-left: 14px; text-decoration: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px; }
+.card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.18); padding: 14px; margin-bottom: 16px; }
+.card h2 { margin: 0 0 8px; font-size: 18px; color: var(--accent); }
+.badge { background: #e8f0fe; color: var(--accent); border: 1px solid #b6ccf7; border-radius: 10px; padding: 1px 8px; font-size: 12px; }
+.float-img { float: left; width: 80px; height: 60px; background: #f6b26b; margin: 0 12px 6px 0; border-radius: 6px; }
+.clear { clear: both; }
+.flex { display: flex; gap: 10px; }
+.flex > div { flex: 1; background: #e6f4ea; padding: 10px; border-radius: 6px; }
+.flex > div:nth-child(2) { flex: 2; background: #fce8e6; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.grid div { background: #fff3cd; padding: 8px; text-align: center; border: 1px solid #e0c36a; }
+.grid .wide { grid-column: span 2; }
+.rel { position: relative; height: 70px; background: #d2e3fc; }
+.abs { position: absolute; right: 8px; bottom: 8px; background: #d93025; color: #fff; padding: 4px 10px; border-radius: 4px; }
+.fixed-note { position: fixed; right: 10px; bottom: 10px; background: #202124; color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 12px; z-index: 5; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border: 1px solid #c4c7c5; padding: 6px; }
+th { background: #eef; }
+input[type=text] { width: 180px; }
+</style></head>
+<body>
+<header><h1>tinyweb</h1><nav><a href="#">Home</a><a href="#">Docs</a><a href="#">About</a></nav></header>
+<div class="wrap">
+  <div class="card"><h2>Floats and inline boxes <span class="badge">new</span></h2>
+    <div class="float-img"></div>
+    Text wraps around the floated box. This paragraph has <b>bold</b>, <i>italic</i>, <a href="#">links</a>, <code>code</code> and a <span class="badge">badge span</span> that keeps its background and border inline, even when the line wraps at the end of this long sentence of words.
+    <div class="clear"></div>
+  </div>
+  <div class="card"><h2>Flexbox</h2>
+    <div class="flex"><div>one</div><div>two (grows twice)</div><div>three</div></div>
+  </div>
+  <div class="card"><h2>Grid</h2>
+    <div class="grid"><div>a</div><div class="wide">b spans two</div><div>c</div><div>d</div><div>e</div></div>
+  </div>
+  <div class="card"><h2>Positioning</h2>
+    <div class="rel">relative container<span class="abs">absolute</span></div>
+  </div>
+  <div class="card"><h2>Table with spans</h2>
+    <table><tr><th>A</th><th>B</th><th>C</th></tr>
+    <tr><td rowspan="2">tall</td><td colspan="2">wide cell</td></tr>
+    <tr><td>x</td><td>y</td></tr></table>
+  </div>
+  <div class="card"><h2>Form</h2>
+    <form action="/search" method="get"><input type="text" name="q" placeholder="Search..."> <input type="checkbox" checked> check <select name="s"><option>One</option><option>Two</option></select> <button type="submit">Go</button></form>
+  </div>
+  <ul><li>First</li><li>Second<ol><li>Nested a</li><li>Nested b</li></ol></li></ul>
+</div>
+<div class="fixed-note">fixed overlay</div>
+</body></html>

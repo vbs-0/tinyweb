@@ -1,0 +1,23 @@
+[package]
+name = "tinyweb-app"
+version = "0.1.0"
+edition = "2021"
+description = "The tinyweb engine in a TinyOS window: a Linux/musl program that fetches pages and draws them."
+license = "Apache-2.0"
+
+[[bin]]
+name = "tinyweb"
+path = "src/main.rs"
+
+[workspace]
+
+[dependencies]
+rquickjs = { version = "0.11", features = ["futures"] }
+tinyweb = { path = "../../tinyweb" }
+
+[profile.release]
+opt-level = "s"
+lto = false
+codegen-units = 1
+panic = "abort"
+strip = false

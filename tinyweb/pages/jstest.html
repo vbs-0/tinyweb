@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>js test</title>
+<style>body{font-family:sans-serif;margin:16px} .box{padding:6px 10px;margin:4px 0;border:1px solid #888;border-radius:6px} .ok{background:#e6f4ea} .bad{background:#fce8e6}</style></head>
+<body><h1 id="h">JS test</h1><div id="out"></div><ul id="list"></ul>
+<form id="f" action="/search" method="get"><input name="q" id="q" value="start"> <button id="go">Go</button></form>
+<script>
+const out = document.getElementById('out');
+function check(name, cond) { const d = document.createElement('div'); d.className = 'box ' + (cond ? 'ok' : 'bad'); d.textContent = (cond ? 'PASS ' : 'FAIL ') + name; out.appendChild(d); }
+check('querySelector', document.querySelector('#h').textContent === 'JS test');
+document.getElementById('list').innerHTML = '<li>one</li><li class="x">two</li>';
+check('innerHTML + querySelectorAll', document.querySelectorAll('#list li').length === 2);
+check('classList', (function () { const l = document.querySelector('.x'); l.classList.add('y'); return l.className === 'x y'; })());
+check('style proxy', (function () { const e = document.getElementById('h'); e.style.color = 'red'; return e.getAttribute('style').indexOf('color') >= 0; })());
+Promise.resolve(5).then(v => check('promise then ' + v, v === 5));
+setTimeout(() => check('setTimeout', true), 50);
+check('JSON', JSON.stringify({ a: [1, 2] }) === '{"a":[1,2]}');
+check('URL', new URL('../x?a=1#h', 'http://h.com/a/b/c').href === 'http://h.com/a/x?a=1#h');
+localStorage.setItem('k', 'v'); check('localStorage', localStorage.getItem('k') === 'v');
+check('getComputedStyle', typeof getComputedStyle(document.body).getPropertyValue('display') === 'string');
+fetch('/jstest.json').then(r => r.json()).then(j => check('fetch json ' + j.hello, j.hello === 'world')).catch(e => check('fetch ' + e, false));
+document.getElementById('f').addEventListener('submit', e => { check('submit event', true); });
+document.getElementById('go').addEventListener('click', e => { e.preventDefault(); document.getElementById('q').value = 'clicked'; check('click handler', true); });
+</script></body></html>
